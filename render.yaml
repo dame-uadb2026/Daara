@@ -1,0 +1,28 @@
+# Blueprint Render : site statique (gratuit). Render > New > Blueprint > choisir ce dépôt GitHub.
+services:
+  - type: web
+    name: daara
+    runtime: static
+    rootDir: deploy
+    buildCommand: node build.js
+    staticPublishPath: .
+    envVars:
+      # Renseignées dans le tableau de bord Render (jamais dans le code).
+      # Laissez-les vides pour un premier test : le site s'affiche verrouillé (« Configuration manquante »).
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY   # clé PUBLIQUE (anon / publishable) uniquement
+        sync: false
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Cache-Control
+        value: no-cache
